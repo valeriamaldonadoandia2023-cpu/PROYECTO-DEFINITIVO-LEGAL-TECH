@@ -214,8 +214,6 @@ function guardarCaso() {
   const notas = document.getElementById("cs-notas").value.trim() || "Sin notas adicionales.";
 
   if (!nombre || !plazo) return;
-if (!nombre || !plazo) return;
-
   const archivo = fileInput.files.length ? fileInput.files[0].name : "Sin archivo adjunto";
 
   casos.push({
