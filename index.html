@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Labor IA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- PORTADA PRINCIPAL TIPO REFERENCIA CON NOMBRE LABOR IA -->
+  <header class="hero-stage" id="top">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <div class="hero-left">
+        <span class="hero-subbadge">Gestión laboral para empresas y RR.HH.</span>
+        <h1 class="hero-big-brand">LABOR <span>IA</span></h1>
+      </div>
+
+      <!-- Mujer de la justicia dorada integrada en la portada -->
+      <div class="hero-statue" aria-hidden="true">
+        <svg viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ladyGold" x1="20" y1="15" x2="195" y2="245" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFE58F" />
+              <stop offset="48%" stop-color="#D4A017" />
+              <stop offset="100%" stop-color="#8A5E06" />
+            </linearGradient>
+          </defs>
+          <!-- Halo sutil -->
+          <circle cx="125" cy="115" r="88" stroke="rgba(125, 211, 252, 0.22)" stroke-width="1.5" />
+          <!-- Corona -->
+          <path d="M106 46 L112 31 L120 44 L128 31 L134 46" stroke="url(#ladyGold)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Cabeza y venda -->
+          <circle cx="120" cy="63" r="17" fill="url(#ladyGold)" />
+          <line x1="101" y1="62" x2="139" y2="62" stroke="#131c2e" stroke-width="3.5" />
+          <!-- Túnica -->
+          <path d="M94 88 C110 82, 134 82, 146 92 L162 225 L76 225 L94 88 Z" fill="url(#ladyGold)" opacity="0.92" />
+          <!-- Brazo izquierdo sosteniendo balanza -->
+          <path d="M98 95 L64 74 L46 86" stroke="url(#ladyGold)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Balanza -->
+          <line x1="46" y1="86" x2="46" y2="138" stroke="#FFE58F" stroke-width="3.5" />
+          <line x1="22" y1="102" x2="70" y2="102" stroke="#FFE58F" stroke-width="3.5" />
+          <path d="M22 102 L14 126 H30 Z" stroke="#FFE58F" stroke-width="2.5" fill="rgba(255,229,143,0.22)" />
+          <path d="M70 102 L62 126 H78 Z" stroke="#FFE58F" stroke-width="2.5" fill="rgba(255,229,143,0.22)" />
+          <!-- Brazo derecho -->
+          <path d="M142 96 L168 122 L158 152" stroke="url(#ladyGold)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Pedestal -->
+          <rect x="64" y="225" width="112" height="14" rx="6" fill="url(#ladyGold)" />
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- BARRA DE MENÚ ÚNICAMENTE DEBAJO DE LA PORTADA -->
+  <nav class="below-hero-nav" aria-label="Menú de módulos">
+    <div class="nav-container">
+      <div class="nav-brand-mini">
+        <i class="fa-solid fa-scale-balanced"></i>
+        <span>Labor IA</span>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="tab-btn active" data-target="sec-calc" onclick="irSeccion('sec-calc')">
+          <i class="fa-solid fa-calculator"></i> Beneficios e Indemnización
+        </button>
+        <button class="tab-btn" data-target="sec-contratos" onclick="irSeccion('sec-contratos')">
+          <i class="fa-solid fa-file-contract"></i> Control de Contratos
+        </button>
+        <button class="tab-btn" data-target="sec-casos" onclick="irSeccion('sec-casos')">
+          <i class="fa-solid fa-gavel"></i> Gestor de Plazos y Casos
+        </button>
+        <button class="tab-btn" data-target="sec-carpetas" onclick="irSeccion('sec-carpetas')">
+          <i class="fa-solid fa-folder-open"></i> Carpeta de Trabajadores
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="workspace">
+
+    <!-- 1. CALCULADORA DE BENEFICIOS E INDEMNIZACIÓN -->
+    <section id="sec-calc" class="panel active">
+      <div class="panel-top">
+        <h2>Calculadora de Beneficios e Indemnización</h2>
+        <span class="chip-sky">Liquidación y Cese</span>
+      </div>
+
+      <div class="two-cols">
+        <div class="box-card">
+          <h3>Datos del trabajador y cese</h3>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="c-sueldo">Sueldo básico mensual (S/)</label>
+              <input type="number" id="c-sueldo" value="2500" min="0" step="0.01" />
+            </div>
+            <div class="field">
+              <label for="c-tipo">Tipo de contrato</label>
+              <select id="c-tipo" onchange="toggleFinPacto()">
+                <option value="indeterminado">Plazo indeterminado</option>
+                <option value="plazo_fijo">A plazo fijo / modalidad</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- ASIGNACIÓN FAMILIAR -->
+          <div class="asig-panel">
+            <div class="asig-header">
+              <label class="check-label">
+                <input type="checkbox" id="c-asig-check" checked onchange="toggleAsig()" />
+                <span>Asignación Familiar</span>
+              </label>
+              <span class="chip-dark">Beneficio Familiar</span>
+            </div>
+            <div id="c-asig-fields" class="form-row" style="margin-bottom:0;">
+              <div class="field" style="margin-bottom:0;">
+                <label for="c-asig-monto">Monto Asignación Familiar (S/)</label>
+                <input type="number" id="c-asig-monto" value="113" min="0" step="0.01" />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="c-asig-cond">Condición</label>
+                <select id="c-asig-cond">
+                  <option value="Hijo(a) menor de edad">Hijo(a) menor de edad</option>
+                  <option value="Estudios superiores hasta 24 años">Estudios superiores hasta 24 años</option>
+                  <option value="Discapacidad severa">Discapacidad severa</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="c-ingreso">Fecha de ingreso</label>
+              <input type="date" id="c-ingreso" value="2023-03-01" />
+            </div>
+            <div class="field">
+              <label for="c-cese">Fecha de cese</label>
+              <input type="date" id="c-cese" value="2026-12-04" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="c-motivo">Motivo de cese</label>
+              <select id="c-motivo">
+                <option value="despido_arbitrario">Despido arbitrario</option>
+                <option value="renuncia">Renuncia o mutuo disenso</option>
+                <option value="vencimiento">Vencimiento de plazo</option>
+              </select>
+            </div>
+            <div class="field hidden" id="c-fin-pacto-box">
+              <label for="c-fin-pacto">Vencimiento pactado del contrato</label>
+              <input type="date" id="c-fin-pacto" value="2027-06-30" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="c-mcts">Meses truncos CTS (0–6)</label>
+              <input type="number" id="c-mcts" value="1" min="0" max="6" />
+            </div>
+            <div class="field">
+              <label for="c-mgrati">Meses truncos gratificación (0–6)</label>
+              <input type="number" id="c-mgrati" value="5" min="0" max="6" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="c-mvac">Meses truncos vacaciones (0–11)</label>
+            <input type="number" id="c-mvac" value="9" min="0" max="11" />
+          </div>
+
+          <button class="btn-main full" onclick="calcularLiquidacion()">
+            <i class="fa-solid fa-calculator"></i> Calcular Beneficios e Indemnización
+          </button>
+        </div>
+
+        <div class="box-card">
+          <h3>Resultado de liquidación</h3>
+          <div id="c-resultado"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CONTROL DE CONTRATOS (CON FECHA DE INICIO Y VENCIMIENTO) -->
+    <section id="sec-contratos" class="panel">
+      <div class="panel-top">
+        <h2>Control de Contratos, Tercerización e Intermediación</h2>
+        <span class="chip-sky">Vigencia y Desnaturalización</span>
+      </div>
+
+      <div class="box-card">
+        <h3>Registrar contrato o destaque</h3>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="ct-trabajador">Trabajador / Empresa tercerizadora o service</label>
+            <input type="text" id="ct-trabajador" placeholder="Ej. Carla Díaz / Contrata Lima Sur S.A.C." />
+          </div>
+          <div class="field">
+            <label for="ct-modalidad">Modalidad</label>
+            <select id="ct-modalidad">
+              <option value="Plazo fijo">Contrato a plazo fijo</option>
+              <option value="Intermediación">Intermediación / service</option>
+              <option value="Tercerización">Tercerización de servicios</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="ct-puesto">Puesto o servicio</label>
+            <input type="text" id="ct-puesto" placeholder="Ej. Suplencia, almacén, soporte" />
+          </div>
+          <div class="field">
+            <label for="ct-tope">Tope máximo de referencia (meses)</label>
+            <input type="number" id="ct-tope" value="36" min="1" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="ct-inicio">Fecha de inicio</label>
+            <input type="date" id="ct-inicio" value="2023-12-01" />
+          </div>
+          <div class="field">
+            <label for="ct-venc">Fecha de vencimiento</label>
+            <input type="date" id="ct-venc" value="2026-12-20" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="check-label">
+            <input type="checkbox" id="ct-indicio" />
+            <span>Marcar indicio de desnaturalización (subordinación directa o permanencia más allá del plazo/servicio)</span>
+          </label>
+        </div>
+
+        <button class="btn-accent" onclick="registrarContrato()">
+          <i class="fa-solid fa-bell"></i> Agregar al monitor de alertas
+        </button>
+      </div>
+
+      <div class="box-card">
+        <h3>Monitor de contratos y alertas</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Trabajador / Entidad</th>
+                <th>Modalidad</th>
+                <th>Fecha inicio</th>
+                <th>Fecha vencimiento</th>
+                <th>Meses transcurridos</th>
+                <th>Estado</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="ct-tabla"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. GESTOR DE PLAZOS Y CASOS INTERNOS + IA INTERACTIVA -->
+    <section id="sec-casos" class="panel">
+      <div class="panel-top">
+        <h2>Gestor de Plazos y Casos Internos</h2>
+        <span class="chip-sky">Casos · Archivos · IA</span>
+      </div>
+
+      <div class="two-cols">
+        <div class="box-card">
+          <h3>Registrar caso y subir archivo</h3>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="cs-nombre">Nombre del caso</label>
+              <input type="text" id="cs-nombre" placeholder="Ej. Caso Mendoza - Despido / Rep. Acoso 04" />
+            </div>
+            <div class="field">
+              <label for="cs-tipo">Tipo de caso</label>
+              <select id="cs-tipo">
+                <option value="Demanda laboral contra la empresa">Demanda laboral contra la empresa</option>
+                <option value="Reporte interno: Acoso sexual / hostigamiento">Reporte interno: Acoso sexual / hostigamiento</option>
+                <option value="Reclamo o denuncia interna">Reclamo o denuncia interna</option>
+                <option value="Fiscalización / requerimiento">Fiscalización / requerimiento</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="cs-plazo">Fecha límite / plazo</label>
+              <input type="date" id="cs-plazo" value="2026-12-15" />
+            </div>
+            <div class="field">
+              <label for="cs-archivo">Subir archivo del caso</label>
+              <input type="file" id="cs-archivo" accept=".txt,.md,.csv,.json,.log,.pdf,.doc,.docx" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cs-notas">Notas o contenido del caso (se completa si subes archivo de texto)</label>
+            <textarea id="cs-notas" rows="4" placeholder="Escribe o pega fechas, hechos o medidas del caso..."></textarea>
+          </div>
+
+          <button class="btn-main" onclick="guardarCaso()">
+            <i class="fa-solid fa-plus"></i> Guardar caso
+          </button>
+        </div>
+
+        <!-- APARTADO INTERACTIVO CON IA SOBRE LOS CASOS Y ARCHIVOS -->
+        <div class="box-card">
+          <h3>Consulta interactiva con IA</h3>
+          <p class="hint">Selecciona un caso guardado o pregunta por fechas, tipo de caso, plazos o archivos cargados.</p>
+
+          <div class="field">
+            <label for="ia-caso-select">Caso en consulta</label>
+            <select id="ia-caso-select" onchange="cargarContextoCasoIA()"></select>
+          </div>
+
+          <div id="ia-chat-log" class="chat-area">
+            <div class="chat-msg bot">Hola. Elige un caso o pregúntame qué fecha vence, qué tipo de caso es o qué archivo está cargado.</div>
+          </div>
+
+          <div class="chat-input-bar">
+            <input type="text" id="ia-pregunta" placeholder="Ej. ¿Cuándo vence el plazo y qué archivo tiene?" onkeydown="if(event.key==='Enter') preguntarIA()" />
+            <button class="btn-main" onclick="preguntarIA()"><i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-card">
+        <h3>Casos y plazos registrados</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre del caso</th>
+                <th>Tipo de caso</th>
+                <th>Plazo</th>
+                <th>Días restantes</th>
+                <th>Archivo</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="cs-tabla"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CARPETA DE TRABAJADORES (CONECTADA A CONTRATOS + SUBIDA REAL DE ARCHIVOS) -->
+    <section id="sec-carpetas" class="panel">
+      <div class="panel-top">
+        <h2>Carpeta de Trabajadores</h2>
+        <span class="chip-sky">Perfil · Puesto · Contrato · Archivos</span>
+      </div>
+
+      <div class="box-card">
+        <h3>Añadir trabajador a su carpeta</h3>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="tr-nombre">Nombre del trabajador</label>
+            <input type="text" id="tr-nombre" placeholder="Ej. Camila Rojas Soto" />
+          </div>
+          <div class="field">
+            <label for="tr-puesto">Puesto de trabajo</label>
+            <input type="text" id="tr-puesto" placeholder="Ej. Analista de RR.HH." />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="tr-fecha-puesto">Fecha de inicio en el puesto</label>
+            <input type="date" id="tr-fecha-puesto" value="2025-02-01" />
+          </div>
+          <div class="field">
+            <label for="tr-contrato-ref">Vincular con Control de Contratos</label>
+            <select id="tr-contrato-ref"></select>
+          </div>
+        </div>
+
+        <button class="btn-main" onclick="crearCarpetaTrabajador()">
+          <i class="fa-solid fa-folder-plus"></i> Crear carpeta del trabajador
+        </button>
+      </div>
+
+      <div id="tr-carpetas-grid" class="carpetas-grid"></div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
