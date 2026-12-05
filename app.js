@@ -302,21 +302,22 @@ function preguntarIA() {
 }
 
 /* 4. CARPETA DE TRABAJADORES (VINCULADA A CONTRATOS + SUBIDA REAL DE ARCHIVOS) */
+/* 4. SEGUIMIENTO DE TRABAJADORES */
 let trabajadores = [
   {
     id: 1,
     nombre: "Camila Rojas Soto",
     puesto: "Analista de RR.HH.",
     fechaPuesto: "2025-02-01",
+    tipoContrato: "Plazo indeterminado",
     contratoId: 1,
-    archivos: [
-      { nombre: "Contrato_Camila_Rojas.txt", contenido: "Contrato laboral registrado en RR.HH." }
-    ]
+    archivos: []
   }
 ];
 
 function actualizarSelectContratos() {
   const sel = document.getElementById("tr-contrato-ref");
+  if (!sel) return;
   sel.innerHTML = `<option value="">Sin vincular a contrato</option>` + contratos.map(
     (c) => `<option value="${c.id}">${c.trabajador} — ${c.modalidad} (${c.inicio} al ${c.venc})</option>`
   ).join("");
@@ -326,6 +327,8 @@ function crearCarpetaTrabajador() {
   const nombre = document.getElementById("tr-nombre").value.trim();
   const puesto = document.getElementById("tr-puesto").value.trim() || "Puesto por asignar";
   const fechaPuesto = document.getElementById("tr-fecha-puesto").value || "";
+  const tipoEl = document.getElementById("tr-tipo-contrato");
+  const tipoContrato = tipoEl ? tipoEl.value : "No especificado";
   const contratoId = document.getElementById("tr-contrato-ref").value
     ? parseInt(document.getElementById("tr-contrato-ref").value, 10)
     : null;
@@ -337,6 +340,7 @@ function crearCarpetaTrabajador() {
     nombre,
     puesto,
     fechaPuesto,
+    tipoContrato,
     contratoId,
     archivos: []
   });
@@ -347,6 +351,12 @@ function crearCarpetaTrabajador() {
 }
 
 function eliminarCarpeta(id) {
+  const worker = trabajadores.find((t) => t.id === id);
+  if (worker) {
+    worker.archivos.forEach((a) => {
+      if (a.url) URL.revokeObjectURL(a.url);
+    });
+  }
   trabajadores = trabajadores.filter((t) => t.id !== id);
   renderCarpetas();
 }
@@ -361,7 +371,8 @@ function subirArchivoCarpeta(workerId) {
   Array.from(input.files).forEach((file) => {
     worker.archivos.push({
       nombre: file.name,
-      tamano: `${Math.max(1, Math.round(file.size / 1024))} KB`
+      tamano: `${Math.max(1, Math.round(file.size / 1024))} KB`,
+      url: URL.createObjectURL(file)
     });
   });
 
@@ -372,30 +383,34 @@ function subirArchivoCarpeta(workerId) {
 function quitarArchivoCarpeta(workerId, index) {
   const worker = trabajadores.find((t) => t.id === workerId);
   if (!worker) return;
+  const arch = worker.archivos[index];
+  if (arch && arch.url) URL.revokeObjectURL(arch.url);
   worker.archivos.splice(index, 1);
   renderCarpetas();
 }
 
 function renderCarpetas() {
   const grid = document.getElementById("tr-carpetas-grid");
+  if (!grid) return;
   grid.innerHTML = "";
 
   trabajadores.forEach((w) => {
     const contratoVinculado = contratos.find((c) => c.id === w.contratoId);
     const infoContrato = contratoVinculado
       ? `<strong>${contratoVinculado.modalidad}</strong><br>Inicio: ${contratoVinculado.inicio} · Vence: ${contratoVinculado.venc}`
-      : `<span class="muted">Sin contrato vinculado</span>`;
+      : `<span class="muted">Sin contrato en el monitor</span>`;
 
     grid.innerHTML += `
       <div class="carpeta-card">
         <div class="carpeta-top">
-          <h4><i class="fa-solid fa-folder" style="color:var(--gold);"></i> ${w.nombre}</h4>
+          <h4><i class="fa-solid fa-folder" style="color:#0b1830;"></i> ${w.nombre}</h4>
           <button class="btn-x" onclick="eliminarCarpeta(${w.id})">Eliminar</button>
         </div>
 
         <div class="carpeta-datos">
           <strong>Puesto de trabajo:</strong> ${w.puesto}<br />
-          <strong>Inicio en el puesto:</strong> ${w.fechaPuesto || "No indicada"}
+          <strong>Inicio en el puesto:</strong> ${w.fechaPuesto || "No indicada"}<br />
+          <strong>Tipo de contrato:</strong> ${w.tipoContrato || "No especificado"}
         </div>
 
         <div class="carpeta-contrato-box">
@@ -407,8 +422,11 @@ function renderCarpetas() {
           ${w.archivos.length
             ? w.archivos.map((a, idx) => `
                 <li>
-                  <span><i class="fa-solid fa-file"></i> ${a.nombre} ${a.tamano ? `<small class="muted">(${a.tamano})</small>` : ""}</span>
-                  <button class="btn-x" onclick="quitarArchivoCarpeta(${w.id}, ${idx})">x</button>
+                  <span><i class="fa-solid fa-file"></i> ${a.nombre} <small class="muted">(${a.tamano})</small></span>
+                  <div class="archivo-acciones">
+                    ${a.url ? `<a class="btn-abrir" href="${a.url}" target="_blank" rel="noopener">Abrir</a>` : ""}
+                    <button class="btn-x" onclick="quitarArchivoCarpeta(${w.id}, ${idx})">x</button>
+                  </div>
                 </li>
               `).join("")
             : `<li class="muted" style="background:var(--card-soft);">Aún no hay archivos en esta carpeta.</li>`}
@@ -416,7 +434,7 @@ function renderCarpetas() {
 
         <div class="mini-subir">
           <input type="file" id="subir-w-${w.id}" multiple />
-          <button class="btn-accent full" onclick="subirArchivoCarpeta(${w.id})">
+          <button class="btn-navy full" onclick="subirArchivoCarpeta(${w.id})">
             <i class="fa-solid fa-upload"></i> Subir archivo a la carpeta
           </button>
         </div>
