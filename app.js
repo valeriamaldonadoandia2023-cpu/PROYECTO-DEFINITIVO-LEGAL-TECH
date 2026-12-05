@@ -216,19 +216,6 @@ function guardarCaso() {
   if (!nombre || !plazo) return;
 if (!nombre || !plazo) return;
 
-  const archivoObj = fileInput.files.length ? fileInput.files[0] : null;
-  const archivo = archivoObj ? archivoObj.name : "Sin archivo adjunto";
-  const archivoUrl = archivoObj ? URL.createObjectURL(archivoObj) : null;
-
-  casos.push({
-    id: Date.now(),
-    nombre,
-    tipo,
-    plazo,
-    archivo,
-    archivoUrl,
-    notas
-  });
   const archivo = fileInput.files.length ? fileInput.files[0].name : "Sin archivo adjunto";
 
   casos.push({
@@ -268,7 +255,7 @@ function renderCasos() {
         <td>${c.tipo}</td>
         <td>${c.plazo}</td>
         <td><strong>${dias}</strong> días</td>
-<td><span class="muted"><i class="fa-solid fa-paperclip"></i> ${c.archivo}${c.archivoUrl ? ` <a class="btn-abrir" href="${c.archivoUrl}" target="_blank" rel="noopener">Abrir</a>` : ""}</span></td>
+<td><span class="muted"><i class="fa-solid fa-paperclip"></i> ${c.archivo}</span></td>
 </tr>
     `;
   });
