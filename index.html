@@ -388,7 +388,27 @@
             <select id="tr-contrato-ref"></select>
           </div>
         </div>
+<div class="form-row">
+          <div class="field">
+            <label for="tr-fecha-puesto">Fecha de inicio en el puesto</label>
+            <input type="date" id="tr-fecha-puesto" value="2025-02-01" />
+          </div>
+          <div class="field">
+            <label for="tr-tipo-contrato">Tipo de contrato</label>
+            <select id="tr-tipo-contrato">
+              <option value="Plazo fijo">Plazo fijo</option>
+              <option value="Suplencia">Suplencia</option>
+              <option value="Plazo indeterminado">Plazo indeterminado</option>
+              <option value="Intermediación / service">Intermediación / service</option>
+              <option value="Tercerización">Tercerización</option>
+            </select>
+          </div>
+        </div>
 
+        <div class="field">
+          <label for="tr-contrato-ref">Vincular con Control de Contratos</label>
+          <select id="tr-contrato-ref"></select>
+        </div>
         <button class="btn-main" onclick="crearCarpetaTrabajador()">
           <i class="fa-solid fa-folder-plus"></i> Crear carpeta del trabajador
         </button>
