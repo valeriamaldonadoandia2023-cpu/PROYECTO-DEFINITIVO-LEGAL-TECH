@@ -540,3 +540,22 @@ td { padding: 0.68rem 0.75rem; border-bottom: 1px solid #e2e8f0; vertical-align:
 }
 
 .muted { color: var(--muted); font-size: 0.82rem; }
+.archivo-acciones {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.btn-abrir {
+  background: var(--navy-deep);
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 6px;
+  padding: 0.22rem 0.55rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.btn-abrir:hover {
+  background: var(--navy-mid);
+}
