@@ -268,8 +268,8 @@ function renderCasos() {
         <td>${c.tipo}</td>
         <td>${c.plazo}</td>
         <td><strong>${dias}</strong> días</td>
-<td><span class="muted"><i class="fa-solid fa-paperclip"></i> ${c.archivo}${c.archivoUrl ? ` <a class="btn-abrir" href="${c.archivoUrl}" target="_blank" rel="noopener">Abrir</a>` : ""}</span></td>        <td><button class="btn-x" onclick="eliminarCaso(${c.id})">Quitar</button></td>
-      </tr>
+<td><span class="muted"><i class="fa-solid fa-paperclip"></i> ${c.archivo}${c.archivoUrl ? ` <a class="btn-abrir" href="${c.archivoUrl}" target="_blank" rel="noopener">Abrir</a>` : ""}</span></td>
+</tr>
     `;
   });
 }
