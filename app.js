@@ -190,15 +190,22 @@ let casos = [
 document.getElementById("cs-archivo").addEventListener("change", async (e) => {
   const file = e.target.files[0];
   if (!file) return;
+
+  const esTextoPlano =
+    file.type.startsWith("text/") || file.name.toLowerCase().endsWith(".txt");
+
+  if (!esTextoPlano) {
+    return;
+  }
+
   try {
     const texto = await file.text();
-    if (texto && !/[\x00-\x08\x0E-\x1F]/.test(texto.slice(0, 200))) {
+    if (texto && !/[\x00-\x08\x0E-\x1F\uFFFD]/.test(texto.slice(0, 300))) {
       const area = document.getElementById("cs-notas");
       area.value = (area.value.trim() ? area.value.trim() + "\n" : "") + texto;
     }
   } catch (_) {}
 });
-
 function guardarCaso() {
   const nombre = document.getElementById("cs-nombre").value.trim();
   const tipo = document.getElementById("cs-tipo").value;
